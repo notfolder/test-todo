@@ -1,0 +1,51 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "8000:8000"
+    environment:
+      TODO_DB_PATH: /data/todo.db
+    volumes:
+      - todo-data:/data
+    restart: unless-stopped
+  unit:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+    command: python -m pytest tests
+  app-e2e:
+    build:
+      context: .
+      target: app
+    profiles: ["e2e"]
+    environment:
+      TODO_DB_PATH: /tmp/todo-e2e/todo.db
+    volumes:
+      - ./src:/app/src:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/tasks')"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  e2e:
+    build: ./e2e
+    profiles: ["e2e"]
+    depends_on:
+      app-e2e:
+        condition: service_healthy
+    environment:
+      APP_BASE_URL: http://app-e2e:8000
+      HOME: /tmp
+    user: "1000:1000"
+    working_dir: /work
+    volumes:
+      - ./e2e:/work/e2e
+    command: python -m pytest -p no:cacheprovider e2e --junitxml=e2e/results/e2e.xml
+volumes:
+  todo-data:

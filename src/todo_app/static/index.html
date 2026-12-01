@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>やること</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">やること</h1>
+    <p id="save-error" class="save-error" role="alert" hidden>保存できませんでした。もう一度お試しください</p>
+    <form id="task-form" class="task-form" autocomplete="off">
+      <input id="task-input" class="task-input" type="text" maxlength="100"
+             placeholder="やることを入力（100 文字まで）" aria-label="やること" autofocus>
+      <button id="add-button" class="add-button" type="submit">追加</button>
+    </form>
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-message" class="empty-message" hidden>やることはありません</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

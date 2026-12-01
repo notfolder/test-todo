@@ -1,0 +1,6 @@
+{
+  "runtime": "container",
+  "auth": false,
+  "external": false,
+  "e2e_dir": "e2e"
+}

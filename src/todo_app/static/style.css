@@ -1,0 +1,220 @@
+:root {
+  --color-bg: #fff4f8;
+  --color-card: #fffdfe;
+  --color-text: #5b4a63;
+  --color-text-done: #b9aec0;
+  --color-primary: #c9b6f2;
+  --color-primary-hover: #b8a1ee;
+  --color-check: #a8e0f0;
+  --color-check-done: #b9e8a8;
+  --color-delete: #ffd6e0;
+  --color-delete-hover: #ffc2d1;
+  --color-error-bg: #fff0c9;
+  --color-error-text: #8a5a00;
+  --color-border: #f3dbe6;
+  --color-shadow: rgba(201, 182, 242, 0.25);
+  --radius-card: 18px;
+  --radius-input: 14px;
+  --radius-round: 999px;
+  --duration-appear: 250ms;
+  --duration-bounce: 300ms;
+  --duration-leave: 250ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  margin: 0 0 24px;
+}
+
+.save-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  text-align: center;
+}
+
+.save-error[hidden],
+.empty-message[hidden] {
+  display: none;
+}
+
+.task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-input);
+  outline: none;
+}
+
+.task-input:focus {
+  border-color: var(--color-primary);
+}
+
+.add-button,
+.delete-button {
+  border: none;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.add-button {
+  padding: 12px 24px;
+  background: var(--color-primary);
+  box-shadow: 0 4px 10px var(--color-shadow);
+}
+
+.add-button:hover {
+  background: var(--color-primary-hover);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.task-check {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid var(--color-check);
+  border-radius: var(--radius-round);
+  background: var(--color-card);
+  cursor: pointer;
+  color: transparent;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.task-check[aria-checked="true"] {
+  background: var(--color-check-done);
+  border-color: var(--color-check-done);
+  color: #ffffff;
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--color-text-done);
+}
+
+.delete-button {
+  flex: none;
+  padding: 6px 14px;
+  background: var(--color-delete);
+  font-size: 0.9rem;
+}
+
+.delete-button:hover {
+  background: var(--color-delete-hover);
+}
+
+.empty-message {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-text-done);
+}
+
+.task-appear {
+  animation: fuwa-appear var(--duration-appear) ease-out;
+}
+
+.check-bounce {
+  animation: check-bounce var(--duration-bounce) ease-out;
+}
+
+.task-leave {
+  animation: fuwa-leave var(--duration-leave) ease-in forwards;
+}
+
+@keyframes fuwa-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fuwa-leave {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
